@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:advertising_id/advertising_id.dart';
 import 'package:android_id/android_id.dart';
+import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -156,5 +157,9 @@ abstract class FlutterXtool {
       saveCacheData(cacheKey, deviceID);
     }
     return deviceID;
+  }
+
+  Future<String> getAdfa() {
+    return AppTrackingTransparency.getAdvertisingIdentifier();
   }
 }
