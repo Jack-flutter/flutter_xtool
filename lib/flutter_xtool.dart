@@ -9,8 +9,8 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:uuid/uuid.dart';
 
 abstract class FlutterXtool {
-  PackageInfo? packageInfo;
-  BaseDeviceInfo? deviceInfo;
+  late PackageInfo packageInfo;
+  late BaseDeviceInfo deviceInfo;
   bool isNew = false;
 
   /// 初始化
@@ -26,8 +26,8 @@ abstract class FlutterXtool {
   String getCacheData(String key);
 
   /// 应用版本 app_version
-  String? get getVersion {
-    return packageInfo?.version;
+  String get getVersion {
+    return packageInfo.version;
   }
 
   /// ios的广告原值 idfv
@@ -40,24 +40,14 @@ abstract class FlutterXtool {
   }
 
   /// app包名 bundle_id
-  String? get getBundleId {
-    return '${packageInfo?.packageName}';
-  }
-
-  /// 安卓id App需要有该字段 android_id
-  String? get getAndroidId {
-    if (Platform.isAndroid) {
-      final info = deviceInfo as AndroidDeviceInfo?;
-      return info?.id;
-    }
-    return null;
+  String get getBundleId {
+    return packageInfo.packageName;
   }
 
   /// 厂商类型 manufacturer
   String? get getManufacturer {
     if (Platform.isAndroid) {
-      final info = deviceInfo as AndroidDeviceInfo?;
-      return info?.manufacturer;
+      return (deviceInfo as AndroidDeviceInfo).manufacturer;
     } else {
       return 'Apple';
     }
@@ -66,11 +56,9 @@ abstract class FlutterXtool {
   /// 系统版本号 os_version
   String get getOsVersion {
     if (Platform.isAndroid) {
-      final info = deviceInfo as AndroidDeviceInfo?;
-      return info?.version.release ?? '1';
+      return (deviceInfo as AndroidDeviceInfo).version.release;
     } else {
-      final info = deviceInfo as IosDeviceInfo?;
-      return info?.systemVersion ?? '1';
+      return (deviceInfo as IosDeviceInfo).systemVersion;
     }
   }
 
@@ -117,12 +105,12 @@ abstract class FlutterXtool {
   /// 谷歌的广告ID
   Future<String> getGoogleAdId() async {
     final cacheKey = 'googleAdKey';
-    String id = getCacheData(cacheKey);
-    if (id.isEmpty) {
-      id = await AdvertisingId.id(true) ?? '';
-      saveCacheData(cacheKey, id);
+    String adId = getCacheData(cacheKey);
+    if (adId.isEmpty) {
+      adId = await AdvertisingId.id(true) ?? '';
+      saveCacheData(cacheKey, adId);
     }
-    return id;
+    return adId;
   }
 
   /// 用户唯一id字段 distinct_id
@@ -136,7 +124,7 @@ abstract class FlutterXtool {
     return uuid;
   }
 
-  /// 用户唯一id device_id
+  /// 用户唯一id device_id android_id
   Future<String> getDeviceId() async {
     final cacheKey = 'userChainKey';
     String deviceID = getCacheData(cacheKey);
@@ -159,6 +147,7 @@ abstract class FlutterXtool {
     return deviceID;
   }
 
+  /// ios-adfa
   Future<String> getAdfa() {
     return AppTrackingTransparency.getAdvertisingIdentifier();
   }
