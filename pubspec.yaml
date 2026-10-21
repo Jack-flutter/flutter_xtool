@@ -8,17 +8,17 @@ environment:
   flutter: '>=3.3.0'
 
 dependencies:
-
   flutter:
     sdk: flutter
-  app_tracking_transparency: ^2.0.6
-  flutter_secure_storage: ^10.0.0
-  package_info_plus: ^9.0.1
-  device_info_plus: ^12.4.0
   advertising_id: ^2.7.1
-  android_id: ^0.5.2+1
+  android_id: ^0.6.0
+  app_tracking_transparency: ^2.0.7
+  device_info_plus: ^13.3.0
+  flutter_secure_storage: ^11.2.0
+  package_info_plus: ^10.2.2
   path: ^1.9.1
   uuid: ^4.6.0
+
 
 
 dev_dependencies:
